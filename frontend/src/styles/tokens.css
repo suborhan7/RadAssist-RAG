@@ -62,6 +62,44 @@
      restyle decision in the primitives pass; value re-tuned for the
      dark surface (old .10 was calibrated against a light --sunken). ---- */
   --hatch: var(--bright-hatch);
+
+  /* ---- landing: the public hero page only (src/styles/landing.css).
+     The landing page is the one marketing surface in the product and was
+     redesigned from its own mockup, so it has its own small palette rather
+     than bending the Reading Room tokens. Nothing outside landing.css may
+     reference these. Dark: ink-navy page with teal / indigo / violet glows,
+     mint accent, lavender wordmark. ---- */
+  --landing-bg:            #070B16;
+  --landing-glow-a:        rgba(20, 110, 100, .42);
+  --landing-glow-b:        rgba(40, 46, 150, .34);
+  --landing-glow-c:        rgba(92, 52, 170, .40);
+  --landing-text:          #F4F3FF;
+  --landing-text-soft:     #C9CBDA;
+  --landing-text-muted:    #8A8FA8;
+  --landing-accent:        #8FF0C8;
+  --landing-accent-ink:    #06231C;
+  --landing-accent-wash:   rgba(143, 240, 200, .10);
+  --landing-accent-glow:   rgba(143, 240, 200, .28);
+  --landing-word-from:     #FFFFFF;
+  --landing-word-via:      #EEEBFF;
+  --landing-word-to:       #CFC6FF;
+  --landing-nav-cta-bg:    #8FF0C8;
+  --landing-nav-cta-ink:   #06231C;
+  --landing-control-bg:    rgba(255, 255, 255, .03);
+  --landing-control-line:  rgba(255, 255, 255, .09);
+  --landing-control-on:    rgba(143, 240, 200, .16);
+  --landing-control-on-ink:#F4F3FF;
+  --landing-ghost-line:    rgba(255, 255, 255, .16);
+  --landing-card-bg:       #0B1024;
+  --landing-card-frame:    rgba(118, 116, 230, .45);
+  --landing-card-pad:      transparent;
+  --landing-card-shadow:   0 0 90px rgba(70, 60, 220, .38);
+  --landing-film-tint-top: rgba(8, 40, 44, .35);
+  --landing-film-tint-bot: rgba(150, 130, 255, .14);
+  --landing-scan:          #8FF0C8;
+  --landing-scan-glow:     rgba(170, 250, 220, .42);
+  --landing-panel-bg:      rgba(255, 255, 255, .03);
+  --landing-panel-line:    rgba(255, 255, 255, .08);
   /* ==== THEME:END ==== */
 
   /* ---- film: the radiograph surround. Deliberately NOT theme-varying.
@@ -318,6 +356,42 @@
   /* ---- ownership texture — dark strokes on a light surface, the inverse of
      the dark theme's light-on-dark hatch. ---- */
   --hatch: rgba(16, 16, 16, .07);
+
+  /* ---- landing: warm paper page with peach / lavender / mint glows, deep
+     teal accent, navy ink, teal-to-violet wordmark. The accent is the
+     mockup's #0E8C7A taken a step darker (#0B7C6C) so white button text
+     clears 4.5:1 (it measured 4.2:1 as drawn). ---- */
+  --landing-bg:            #F5F2EC;
+  --landing-glow-a:        rgba(150, 215, 195, .30);
+  --landing-glow-b:        rgba(246, 196, 168, .42);
+  --landing-glow-c:        rgba(196, 186, 252, .48);
+  --landing-text:          #12203A;
+  --landing-text-soft:     #12203A;
+  --landing-text-muted:    #5F6675;
+  --landing-accent:        #0B7C6C;
+  --landing-accent-ink:    #FFFFFF;
+  --landing-accent-wash:   rgba(14, 140, 122, .12);
+  --landing-accent-glow:   rgba(14, 140, 122, .30);
+  --landing-word-from:     #0F8A74;
+  --landing-word-via:      #2A7BE2;
+  --landing-word-to:       #6A48E6;
+  --landing-nav-cta-bg:    #12203A;
+  --landing-nav-cta-ink:   #FFFFFF;
+  --landing-control-bg:    #FFFFFF;
+  --landing-control-line:  #E6E2D9;
+  --landing-control-on:    #12203A;
+  --landing-control-on-ink:#FFFFFF;
+  --landing-ghost-line:    #D8D3C8;
+  --landing-card-bg:       #FBFAF7;
+  --landing-card-frame:    #FBFAF7;
+  --landing-card-pad:      #FBFAF7;
+  --landing-card-shadow:   0 30px 80px rgba(18, 32, 58, .14);
+  --landing-film-tint-top: rgba(8, 40, 44, .10);
+  --landing-film-tint-bot: rgba(150, 130, 255, .10);
+  --landing-scan:          #12A58F;
+  --landing-scan-glow:     rgba(18, 165, 143, .34);
+  --landing-panel-bg:      rgba(255, 255, 255, .60);
+  --landing-panel-line:    #E6E2D9;
   /* ==== THEME:END ==== */
 }
 

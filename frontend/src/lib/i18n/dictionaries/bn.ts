@@ -52,6 +52,17 @@ export const bn: Dict = {
   "theme.light": "উজ্জ্বল",
 
   // ── landing ───────────────────────────────────────────────────────────────
+  "landing.eyebrow": "ক্লিনিক্যাল সিদ্ধান্ত সহায়তা · সম্মুখ বুকের এক্স-রে",
+  "landing.navHowItWorks": "কীভাবে কাজ করে",
+  "landing.navEvidence": "প্রমাণ",
+  "landing.navPrivacy": "গোপনীয়তা",
+  "landing.ctaHowItWorks": "কীভাবে কাজ করে দেখুন",
+  "landing.disclaimer": "শুধুমাত্র সিদ্ধান্ত সহায়তা। প্রতিটি রিপোর্ট একজন চিকিৎসক পর্যালোচনা ও চূড়ান্ত করেন।",
+  "landing.xrayAlt": "স্ক্যান করা হচ্ছে এমন একটি সম্মুখ বুকের এক্স-রে",
+  "landing.evidenceTitle": "প্রতিটি বাক্য তার উৎস দেখায়",
+  "landing.privacyTitle": "রোগীর তথ্য আপনার যন্ত্রেই থাকে",
+  "landing.privacyBody":
+    "ভাষা মডেলটি স্থানীয়ভাবে চলে, ছবিতে থাকা শনাক্তকারী তথ্য অনুসন্ধানের আগেই ঢেকে দেওয়া হয়, এবং মুখোশহীন PHI কখনও সংরক্ষণ করা হয় না।",
   "landing.headerCtaSignIn": "সাইন ইন",
   "landing.headerCtaDashboard": "ড্যাশবোর্ড",
   "landing.ctaSignIn": "আপনার ওয়ার্কস্পেসে সাইন ইন করুন",

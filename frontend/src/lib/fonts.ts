@@ -1,4 +1,4 @@
-import { Space_Grotesk, IBM_Plex_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Mono, Noto_Sans_Bengali, DM_Serif_Display, Inter } from "next/font/google";
 
 /**
  * "Reading Room" typography. Three families:
@@ -10,6 +10,14 @@ import { Space_Grotesk, IBM_Plex_Mono, Noto_Sans_Bengali } from "next/font/googl
  *   and a patient code without the baseline breaking.
  * - Noto Sans Bengali (400/500) -- Bangla report body only; sets looser
  *   (16/34) because conjuncts need more leading than Latin.
+ *
+ * Two more, used by the public landing page only (src/styles/landing.css):
+ *
+ * - DM Serif Display -- the "RadAssist" wordmark. The landing hero is the one
+ *   brand moment in the product, so it gets a display face the working
+ *   screens never use.
+ * - Inter (400/500/600) -- landing nav, tagline and buttons, as the landing
+ *   mockup sets them. Not preloaded, so no other route pays for it.
  */
 export const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -32,4 +40,20 @@ export const notoBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
-export const fontVars = `${spaceGrotesk.variable} ${plexMono.variable} ${notoBengali.variable}`;
+export const dmSerifDisplay = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+  preload: false,
+});
+
+export const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-landing",
+  display: "swap",
+  preload: false,
+});
+
+export const fontVars = `${spaceGrotesk.variable} ${plexMono.variable} ${notoBengali.variable} ${dmSerifDisplay.variable} ${inter.variable}`;

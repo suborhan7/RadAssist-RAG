@@ -36,6 +36,8 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+// /landing/ holds the public landing page's static images (public/landing),
+// which a signed-out visitor has to be able to load.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|landing/).*)"],
 };
