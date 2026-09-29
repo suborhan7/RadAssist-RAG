@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/landing.css";
 @config "../../tailwind.config.ts";
 
 /* "Reading Room": near-black page so film is the brightest thing on screen. */

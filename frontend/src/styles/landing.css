@@ -1,0 +1,490 @@
+/* ============================================================
+   Public landing page (src/app/page.tsx).
+
+   The landing page was redesigned from its own mockup (day + night) and is
+   the only surface that uses the --landing-* palette, the display serif and
+   Inter. Everything here is scoped under .ld so none of it can leak into the
+   Reading Room screens. Colours come from tokens.css; padding comes from the
+   --space-N scale, like everywhere else.
+   ============================================================ */
+
+.ld {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--landing-bg);
+  color: var(--landing-text);
+  font-family: var(--font-landing), var(--font-sans), system-ui, sans-serif;
+}
+
+/* Three soft glows behind everything: teal top-left, indigo right,
+   violet bottom-right (peach / lavender / mint by day). */
+.ld::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  min-height: 720px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 0% 0%, var(--landing-glow-a), transparent 70%),
+    radial-gradient(36% 48% at 82% 42%, var(--landing-glow-b), transparent 72%),
+    radial-gradient(34% 40% at 100% 100%, var(--landing-glow-c), transparent 72%);
+}
+:root[data-theme="light"] .ld::before {
+  background:
+    radial-gradient(30% 36% at 88% 8%, var(--landing-glow-a), transparent 70%),
+    radial-gradient(30% 40% at 55% 92%, var(--landing-glow-b), transparent 72%),
+    radial-gradient(30% 40% at 100% 100%, var(--landing-glow-c), transparent 72%);
+}
+
+body.lang-bn .ld {
+  font-family: var(--font-bn), var(--font-landing), system-ui, sans-serif;
+}
+
+.ld-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: var(--space-24);
+}
+@media (min-width: 768px) {
+  .ld-wrap { padding-inline: var(--space-44); }
+}
+@media (min-width: 1280px) {
+  .ld-wrap { padding-inline: var(--space-70); }
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.ld-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 84px;
+}
+
+.ld-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--landing-text);
+  text-decoration: none;
+}
+.ld-logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--landing-accent);
+  box-shadow: 0 0 0 4px var(--landing-accent-wash);
+}
+
+.ld-nav {
+  display: none;
+  gap: 36px;
+}
+@media (min-width: 1024px) {
+  .ld-nav { display: flex; }
+}
+.ld-nav a {
+  color: var(--landing-text-muted);
+  font-size: 16px;
+  text-decoration: none;
+  transition: color var(--t-hover) var(--ease);
+}
+.ld-nav a:hover { color: var(--landing-text); }
+
+.ld-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ld-seg {
+  display: flex;
+  gap: 2px;
+  padding: var(--space-3);
+  border: 1px solid var(--landing-control-line);
+  border-radius: var(--r-full);
+  background: var(--landing-control-bg);
+}
+.ld-seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--r-full);
+  color: var(--landing-text-muted);
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+}
+.ld-seg button:hover { color: var(--landing-text); }
+.ld-seg button[aria-pressed="true"] {
+  background: var(--landing-control-on);
+  color: var(--landing-control-on-ink);
+}
+.ld-seg .ld-bn { font-family: var(--font-bn), sans-serif; }
+
+.ld-nav-cta {
+  display: none;
+  align-items: center;
+  padding: var(--space-10) var(--space-22);
+  border-radius: var(--r-full);
+  background: var(--landing-nav-cta-bg);
+  color: var(--landing-nav-cta-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter var(--t-hover) var(--ease);
+}
+.ld-nav-cta:hover { filter: brightness(1.08); }
+@media (min-width: 640px) {
+  .ld-nav-cta { display: inline-flex; }
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.ld-hero {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  min-height: calc(100vh - 84px - 64px);
+  padding-block: var(--space-28) var(--space-44);
+}
+@media (min-width: 1024px) {
+  .ld-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    gap: 64px;
+    padding-block: var(--space-24);
+  }
+}
+
+.ld-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-7) var(--space-16);
+  border-radius: var(--r-full);
+  background: var(--landing-accent-wash);
+  color: var(--landing-accent);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ld-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: currentColor;
+}
+
+.ld-wordmark {
+  margin: 28px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(64px, 10.5vw, 136px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  /* Vertical by night (white into lavender), horizontal by day
+     (teal through blue into violet), exactly as the two mockups draw it. */
+  background: linear-gradient(180deg, var(--landing-word-from) 10%, var(--landing-word-via) 55%, var(--landing-word-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: var(--space-6);
+}
+:root[data-theme="light"] .ld-wordmark {
+  background-image: linear-gradient(90deg, var(--landing-word-from) 0%, var(--landing-word-via) 55%, var(--landing-word-to) 100%);
+}
+
+.ld-tagline {
+  margin: 20px 0 0;
+  color: var(--landing-text-soft);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+:root:not([data-theme="light"]) .ld-tagline { color: var(--landing-text); }
+
+.ld-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 44px;
+}
+.ld-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-16) var(--space-28);
+  border-radius: var(--r-full);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--t-hover) var(--ease), filter var(--t-hover) var(--ease),
+    border-color var(--t-hover) var(--ease);
+}
+.ld-btn:active { transform: scale(0.98); }
+.ld-btn-primary {
+  background: var(--landing-accent);
+  color: var(--landing-accent-ink);
+  box-shadow: 0 14px 40px -8px var(--landing-accent-glow);
+}
+.ld-btn-primary:hover { filter: brightness(1.06); }
+.ld-btn-ghost {
+  border: 1px solid var(--landing-ghost-line);
+  color: var(--landing-text);
+  font-weight: 500;
+}
+.ld-btn-ghost:hover { border-color: var(--landing-text-muted); }
+
+/* ── The film card ──────────────────────────────────────────────────────── */
+.ld-card {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 500px);
+  aspect-ratio: 500 / 640;
+  padding: var(--space-10);
+  border-radius: 32px;
+  background: var(--landing-card-pad);
+  box-shadow: var(--landing-card-shadow);
+}
+@media (min-width: 1024px) {
+  .ld-card { justify-self: end; }
+}
+.ld-film {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--landing-card-frame);
+  border-radius: 24px;
+  background: var(--bg-film);
+}
+:root[data-theme="light"] .ld-film { border: 0; }
+:root:not([data-theme="light"]) .ld-card { padding: 0; }
+
+.ld-film img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The mockup's faint cool-teal-at-the-top, lavender-at-the-bottom wash. */
+.ld-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--landing-film-tint-top), transparent 38%, transparent 70%, var(--landing-film-tint-bot));
+}
+
+.ld-bracket {
+  position: absolute;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-color: var(--landing-scan);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.85;
+}
+.ld-bracket.tl { top: 20px; left: 20px; border-top-width: 2px; border-left-width: 2px; }
+.ld-bracket.tr { top: 20px; right: 20px; border-top-width: 2px; border-right-width: 2px; }
+.ld-bracket.bl { bottom: 20px; left: 20px; border-bottom-width: 2px; border-left-width: 2px; }
+.ld-bracket.br { bottom: 20px; right: 20px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* The scan line: a 2px bar with a glow trailing above it, sweeping the film
+   top to bottom and back on an ease-in-out loop (the mockup GIFs run ~9s). */
+.ld-scan {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 96px;
+  pointer-events: none;
+  /* Offset so the 2px line itself (not the glow's top edge) travels from
+     the film's top edge to its bottom edge. */
+  transform: translateY(-92px);
+  animation: ld-scan 8.8s ease-in-out infinite alternate;
+  background: linear-gradient(180deg, transparent 0%, var(--landing-scan-glow) 92%, transparent 100%);
+  mix-blend-mode: screen;
+}
+:root[data-theme="light"] .ld-scan { mix-blend-mode: normal; }
+.ld-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 2px;
+  background: var(--landing-scan);
+  box-shadow: 0 0 12px var(--landing-scan), 0 0 2px var(--landing-scan);
+}
+
+@keyframes ld-scan {
+  from { top: 0%; }
+  to   { top: 100%; }
+}
+
+/* Reduced motion: tokens.css collapses every animation to 1ms, which would
+   park the line at the bottom edge. A still line mid-film reads as a
+   deliberate "scanning" mark instead. */
+@media (prefers-reduced-motion: reduce) {
+  .ld-scan {
+    animation: none;
+    top: 58%;
+  }
+}
+
+.ld-disclaimer {
+  padding-block: var(--space-20);
+  color: var(--landing-text-muted);
+  font-size: 14px;
+}
+
+/* ── Sections below the fold ───────────────────────────────────────────── */
+.ld-section {
+  padding-block: var(--space-56);
+  scroll-margin-top: 24px;
+  border-top: 1px solid var(--landing-panel-line);
+}
+.ld-section-eyebrow {
+  color: var(--landing-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ld-section h2 {
+  margin: 10px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.1;
+  color: var(--landing-text);
+}
+.ld-section-lede {
+  max-width: 60ch;
+  margin: 14px 0 0;
+  color: var(--landing-text-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.ld-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+  counter-reset: stage;
+}
+.ld-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-12) var(--space-18);
+  border: 1px solid var(--landing-panel-line);
+  border-radius: var(--r-full);
+  background: var(--landing-panel-bg);
+  color: var(--landing-text);
+  font-size: 15px;
+}
+.ld-stage::before {
+  counter-increment: stage;
+  content: counter(stage);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--landing-text-muted);
+}
+.ld-stage.is-last {
+  border-color: var(--landing-accent);
+  background: var(--landing-accent-wash);
+  color: var(--landing-accent);
+}
+
+.ld-proof {
+  max-width: 640px;
+  margin-top: 28px;
+  padding: var(--space-24);
+  border: 1px solid var(--landing-panel-line);
+  border-radius: 20px;
+  background: var(--landing-panel-bg);
+}
+.ld-proof-tag {
+  display: inline-flex;
+  padding: var(--space-3) var(--space-10);
+  border-radius: var(--r-full);
+  background: var(--landing-accent-wash);
+  color: var(--landing-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ld-proof-text {
+  margin: 16px 0 0;
+  color: var(--landing-text);
+  font-size: 18px;
+  line-height: 1.7;
+}
+.ld-proof-text u {
+  text-decoration-color: var(--landing-accent);
+  text-decoration-style: dotted;
+  text-underline-offset: 5px;
+}
+.ld-proof-text sup {
+  margin-left: 2px;
+  color: var(--landing-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+}
+.ld-proof-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ld-proof-cases span {
+  padding: var(--space-4) var(--space-10);
+  border: 1px solid var(--landing-panel-line);
+  border-radius: var(--r-full);
+  color: var(--landing-text-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+}
+.ld-proof-trace {
+  margin: 16px 0 0;
+  color: var(--landing-text-muted);
+  font-size: 14px;
+}
+
+.ld-footer {
+  padding-block: var(--space-28);
+  border-top: 1px solid var(--landing-panel-line);
+  color: var(--landing-text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Phones: the two switches and the logo have to share ~340px. */
+@media (max-width: 479px) {
+  .ld-logo { font-size: 24px; }
+  .ld-controls { gap: 6px; }
+  .ld-seg button {
+    min-width: 32px;
+    padding: var(--space-5) var(--space-8);
+    font-size: 13px;
+  }
+}

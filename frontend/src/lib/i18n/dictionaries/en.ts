@@ -53,6 +53,17 @@ export const en: Dict = {
   "theme.light": "Light",
 
   // ── landing ───────────────────────────────────────────────────────────────
+  "landing.eyebrow": "Clinical decision support · Frontal chest X-ray",
+  "landing.navHowItWorks": "How it works",
+  "landing.navEvidence": "Evidence",
+  "landing.navPrivacy": "Privacy",
+  "landing.ctaHowItWorks": "See how it works",
+  "landing.disclaimer": "Decision support only. Every report is reviewed and finalised by a doctor.",
+  "landing.xrayAlt": "Frontal chest X-ray being scanned",
+  "landing.evidenceTitle": "Every sentence shows its sources",
+  "landing.privacyTitle": "Patient data stays on your machine",
+  "landing.privacyBody":
+    "The language model runs locally, identifiers burned into an image are masked before it is searched, and unmasked PHI is never stored.",
   "landing.headerCtaSignIn": "Sign in",
   "landing.headerCtaDashboard": "Dashboard",
   "landing.ctaSignIn": "Sign in to your workspace",
